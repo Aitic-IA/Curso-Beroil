@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del alumnado · Beroil / AITIC</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f7f5;
+  --white: #fff;
+  --ink: #12282a;
+  --muted: #435b5b;
+  --deep: #102b2b;
+  --deep2: #193b37;
+  --mint: #c6f38c;
+  --soft: #e8f4e3;
+  --soft2: #e6f0ed;
+  --green: #245c46;
+  --line: #d6e0d9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+button, select { font: inherit; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid #33724f; outline-offset: 3px; }
+header :focus-visible { outline-color: var(--mint); }
+a { color: #15583d; text-underline-offset: .2em; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4.65rem); letter-spacing: -.062em; }
+h2 { font-size: clamp(1.65rem, 3.2vw, 2.8rem); letter-spacing: -.042em; }
+h3 { font-size: 1.13rem; }
+p + p { margin-top: .65rem; }
+.skip { position: absolute; z-index: 20; top: .7rem; left: .7rem; transform: translateY(-160%); background: white; padding: .5rem; }
+.skip:focus { transform: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(1200px, calc(100% - 3.25rem)); margin-inline: auto; }
+.mast { position: sticky; top: 0; z-index: 5; background: var(--deep); color: white; border-bottom: 1px solid #406358; }
+.mast .wrap { display: flex; align-items: center; gap: .75rem; min-height: 64px; }
+.brand { font-weight: 850; letter-spacing: .13em; color: var(--mint); font-size: 1rem; }
+.divider { height: 20px; width: 1px; background: #527367; }
+.mast-label { color: #e0eee4; font-weight: 600; font-size: .88rem; }
+.mast-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-left: auto; }
+.mast-actions select, .mast-actions button { min-height: 37px; border-radius: 8px; border: 1px solid #5b776b; background: var(--deep2); color: #fff; padding: .32rem .62rem; font-size: .83rem; }
+.mast-actions button[aria-pressed="true"] { background: var(--mint); color: var(--deep); border-color: var(--mint); }
+.eyebrow { font-size: .78rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 850; color: var(--green); }
+.lead { color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); max-width: 70ch; }
+.hero { background: var(--deep); color: #fff; padding: clamp(2rem, 6vw, 4.25rem) 0; }
+.hero .eyebrow { color: var(--mint); margin-bottom: .9rem; }
+.hero .lead { color: #dbeae1; margin-top: .9rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(235px, .7fr); gap: 2rem; align-items: center; }
+.hero-card { border: 1px solid #547366; background: var(--deep2); border-radius: 16px; padding: 1.2rem 1.35rem; }
+.hero-card h2 { font-size: 1.22rem; letter-spacing: -.02em; color: var(--mint); }
+.hero-card ol { margin: .65rem 0 0; padding-left: 1.3rem; color: #eaf5e9; }
+.hero-card li + li { margin-top: .28rem; }
+.anchor-nav { border-bottom: 1px solid var(--line); background: var(--white); }
+.anchor-nav .wrap { display: flex; gap: .3rem 1rem; flex-wrap: wrap; padding-block: .6rem; }
+.anchor-nav a { font-size: .91rem; font-weight: 700; padding-block: .3rem; text-decoration: none; }
+.anchor-nav a:hover { text-decoration: underline; }
+.student-main { max-width: 1000px; padding-block: 2rem 3.1rem; }
+.student-main > section + section { margin-top: 2.5rem; }
+.section-head { margin-bottom: 1rem; }
+.section-head .eyebrow { margin-bottom: .32rem; }
+.section-head h2 + p { margin-top: .43rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.12rem; }
+.card h3 { margin-bottom: .38rem; }
+.card p { font-size: 1rem; }
+.mint-card { background: var(--soft); }
+.note { display: block; background: var(--soft2); border-left: 4px solid #598b75; border-radius: 0 9px 9px 0; padding: .8rem 1rem; }
+.note + *, * + .note { margin-top: .8rem; }
+.note strong { color: #194f3b; }
+.button, .jump, .copy { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 39px; padding: .43rem .8rem; background: var(--deep); color: white; border: 1px solid var(--deep); border-radius: 8px; font-size: .9rem; font-weight: 750; text-decoration: none; }
+.button:hover, .jump:hover, .copy:hover { background: #26574b; }
+.button.secondary, .jump.secondary { background: var(--white); color: var(--ink); border-color: #b6c8bd; }
+.button.secondary:hover, .jump.secondary:hover { background: var(--soft2); }
+.button:disabled, .jump[aria-disabled="true"] { opacity: .46; cursor: default; }
+.copy-state { font-size: .84rem; color: #235e44; min-height: 1.3em; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .65rem .3rem; }
+.copy-box { margin-top: .85rem; }
+.copy-box h3 { margin-bottom: .2rem; }
+pre { margin: .5rem 0 0; padding: .8rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; line-height: 1.54; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; border: 1px solid var(--line); border-radius: 9px; background: #f7fbf9; color: #163d32; }
+.resources { margin-top: .9rem; font-size: .88rem; color: var(--muted); }
+.resources a { display: inline-block; margin: .12rem .65rem .12rem 0; }
+.details + .details { margin-top: .55rem; }
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+summary { cursor: pointer; font-weight: 750; padding: .7rem .9rem; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+.detail-body { padding: .75rem .9rem; }
+.detail-body ul, .check-list, .steps { margin: .35rem 0; padding-left: 1.35rem; }
+.steps li + li, .check-list li + li { margin-top: .46rem; }
+.table-wrap { overflow-x: auto; margin: .7rem 0; }
+table { width: 100%; border-collapse: collapse; background: var(--white); }
+th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: var(--soft2); font-weight: 800; }
+th[scope="row"] { background: transparent; }
+td { font-variant-numeric: tabular-nums; }
+.table-border { border: 1px solid var(--line); border-radius: 10px; }
+tr:last-child > * { border-bottom: 0; }
+.missing { color: #6d4414; background: #fcf1d8; font-weight: 700; }
+.method { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin-block: .8rem; }
+.method .card { padding: .83rem; }
+.method-letter { display: inline-grid; place-items: center; width: 39px; height: 39px; background: var(--soft); color: #194431; border-radius: 9px; font-size: 1.25rem; font-weight: 850; margin-bottom: .51rem; }
+.method h3 { font-size: 1rem; }
+.method p { font-size: .87rem; line-height: 1.45; }
+.fridge { border: 1px solid #b9d1c5; background: #e9f1eb; border-radius: 16px; padding: 1rem; margin-block: .85rem; }
+.fridge > h3 { margin-bottom: .65rem; font-size: 1rem; }
+.fridge-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.fridge-notes span { background: #fef2c7; color: #433c1d; box-shadow: 0 2px 0 #79642627; font-weight: 700; border-radius: 4px; padding: .75rem; }
+.fridge-notes span:nth-child(2) { background: #d5efbc; color: #213b1d; }
+.fridge-notes span:nth-child(3) { background: #d7ecf6; color: #173a4b; }
+.foot { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1rem; font-size: .85rem; }
+.foot .wrap { display: flex; gap: .3rem 1rem; flex-wrap: wrap; justify-content: space-between; }
+.teacher-main { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 1.2rem; padding-block: 1.4rem 2rem; align-items: start; }
+.agenda { position: sticky; top: 88px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); padding: .9rem; }
+.agenda h2 { font-size: 1.05rem; letter-spacing: -.015em; }
+.agenda p { font-size: .8rem; color: var(--muted); margin: .38rem 0 .7rem; }
+.agenda ol { margin: 0; list-style: none; padding: 0; }
+.agenda li + li { margin-top: .27rem; }
+.agenda a { display: block; color: var(--ink); padding: .47rem .6rem; border-radius: 7px; text-decoration: none; font-size: .86rem; font-weight: 730; line-height: 1.22; border-left: 2px solid transparent; }
+.agenda small { display: block; color: var(--muted); font-size: .74rem; margin-top: .22rem; }
+.agenda a:hover, .agenda a[aria-current="step"] { background: var(--soft); border-left-color: #367955; }
+.stage { border: 1px solid var(--line); border-radius: 17px; padding: clamp(1rem, 3.4vw, 2.1rem); background: var(--white); }
+.stage + .stage { margin-top: 1rem; }
+.stage header { margin-bottom: .95rem; }
+.stage h2 { margin-top: .25rem; }
+.stage .lead { margin-top: .5rem; }
+.stage-content > * + * { margin-top: .78rem; }
+.stage blockquote { margin: .85rem 0; padding: .8rem 1.1rem; background: var(--soft); border-radius: 10px; font-size: 1.09rem; font-weight: 700; }
+.teacher-note { background: #fbf6e8; border: 1px solid #e8dcb9; border-radius: 11px; padding: .75rem .9rem; margin-top: 1rem; }
+.teacher-note h3 { margin-bottom: .32rem; font-size: .98rem; }
+.teacher-note ul { margin: .35rem 0 0; padding-left: 1.3rem; font-size: .91rem; }
+.teacher-note li + li { margin-top: .3rem; }
+.stage-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .8rem; }
+.stage-count { color: var(--muted); font-size: .85rem; }
+.projecting .agenda, .projecting .teacher-only, .projecting .foot { display: none !important; }
+.projecting .teacher-main { display: block; width: min(1320px, calc(100% - 3.25rem)); }
+.projecting .stage { font-size: clamp(1.06rem, 2.05vw, 1.42rem); }
+.projecting .stage h2 { font-size: clamp(2rem, 4.3vw, 4rem); }
+.projecting .stage .card p, .projecting .stage .method p, .projecting .stage .lead { font-size: 1em; }
+.projecting .stage .card h3 { font-size: 1.05em; }
+.projecting .stage blockquote { font-size: 1.08em; }
+@media (max-width: 850px) {
+  .teacher-main { grid-template-columns: 177px minmax(0, 1fr); gap: .75rem; }
+  .method { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 1.6rem); }
+  .mast .wrap { flex-wrap: wrap; padding-block: .55rem; min-height: 54px; }
+  .teacher .mast-actions { width: 100%; margin-left: 0; }
+  .hero-grid, .teacher-main, .cards, .cards.two { grid-template-columns: 1fr; gap: .75rem; }
+  .agenda { position: static; }
+  .agenda ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
+  .agenda li + li { margin-top: 0; }
+  .stage { padding: .85rem; }
+  .method, .fridge-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projecting .teacher-main { width: calc(100% - 1.25rem); }
+  .student-main > section + section { margin-top: 1.8rem; }
+}
+@media print {
+  .mast { position: static; }
+  .hero { padding-block: 1rem; }
+  .hero h1 { font-size: 2.25rem; }
+  .hero-card, .anchor-nav, .tools, .mast-actions, .agenda, .stage-nav { display: none !important; }
+  .teacher-main { display: block; }
+  .stage[hidden] { display: block !important; }
+  .stage, .student-main > section { break-inside: avoid; }
+  .wrap { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111b1a;
+  --white: #1b2a28;
+  --ink: #eaf5ee;
+  --muted: #b6cdc4;
+  --deep: #102b2b;
+  --deep2: #193b37;
+  --soft: #293d2d;
+  --soft2: #223b35;
+  --green: #b5ebb8;
+  --line: #3a554b;
+}
+:root[data-theme="dark"] a { color: #b3edbd; }
+:root[data-theme="dark"] .button, :root[data-theme="dark"] .copy { border-color: #658c7c; }
+:root[data-theme="dark"] .button.secondary { color: var(--ink); }
+:root[data-theme="dark"] .note strong, :root[data-theme="dark"] .copy-state { color: #b3edbd; }
+:root[data-theme="dark"] pre { color: #e2f5e7; background: #15241f; }
+:root[data-theme="dark"] .method-letter { color: #d3f1ae; }
+:root[data-theme="dark"] .fridge { border-color: #48665a; background: #213832; }
+:root[data-theme="dark"] .teacher-note { background: #362e20; border-color: #65573a; }
+:root[data-theme="dark"] .missing { background: #483719; color: #f7d8a2; }
+:root[data-theme="dark"] :focus-visible { outline-color: #b3edbd; }
+
+.brand-lockup { display: flex; align-items: center; gap: .75rem; }
+.partner {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 88px; min-height: 34px; padding: 3px 8px; border-radius: 7px;
+  background: #fff; color: #273f2b; font-size: .92rem; font-weight: 850;
+  letter-spacing: .05em; text-transform: uppercase;
+}
+.partner img { display: block; width: auto; height: 28px; max-width: 106px; object-fit: contain; }
+.partner img + .logo-fallback { display: none; }
+.partner img.logo-unavailable { display: none; }
+.partner img.logo-unavailable + .logo-fallback { display: inline; }
+.theme-symbol { margin-right: .25rem; font-size: 1.06em; }
+.hero { background: radial-gradient(ellipse at 82% 55%, #21483d 0%, var(--deep) 56%); }
+.hero h1 { max-width: 16ch; }
+.journey { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; margin: .85rem 0 1.1rem; padding: 0; }
+.journey li { overflow-wrap: anywhere; padding: .72rem .8rem; border: 1px solid var(--line); border-top: 3px solid #5b965d; border-radius: 9px; background: var(--white); }
+.journey b { display: block; color: var(--green); font-size: .9rem; }
+.journey span { display: block; color: var(--muted); font-size: .82rem; margin-top: .18rem; }
+.purchase { font-weight: 760; color: #9c2528; }
+.competitor { font-weight: 760; color: #1c5197; }
+:root[data-theme="dark"] .purchase { color: #ffabaa; }
+:root[data-theme="dark"] .competitor { color: #a4cafd; }
+.file-action { margin-top: .7rem; }
+.stage#demo header { background: linear-gradient(110deg, var(--soft2), var(--white)); border-left: 4px solid #5b965d; border-radius: 0 12px 12px 0; padding: 1rem 1.15rem; }
+.student #caso .section-head { border-left: 4px solid #5b965d; padding-left: 1rem; }
+.foot a { color: inherit; }
+@media (max-width: 740px) {
+  .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mast .wrap { gap: .55rem; }
+  .brand-lockup { gap: .5rem; }
+}
+@media (max-width: 540px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mast .wrap { flex-wrap: wrap; }
+  .mast-title { font-size: .76rem; }
+  .mast-actions { margin-left: 0; }
+}
+@media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: #fff;
+    --white: #fff;
+    --ink: #12282a;
+    --muted: #435b5b;
+    --soft: #e8f4e3;
+    --soft2: #e6f0ed;
+    --green: #245c46;
+    --line: #d6e0d9;
+  }
+  :root[data-theme="dark"] pre { background: #fff; color: #163d32; }
+}
+
+
+.session-control { border-top: 1px solid #406358; background: var(--white); color: var(--ink); }
+.mast .session-tabs { min-height: 0; gap: .45rem; padding-block: .4rem; }
+.session-tab { min-height: 40px; padding: .38rem 1rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font-weight: 750; }
+.session-tab:hover, .session-tab[aria-selected="true"] { background: var(--soft); }
+.session-tab[aria-selected="true"] { color: var(--green); border-color: var(--line); box-shadow: inset 0 -2px 0 var(--green); }
+.session-control :focus-visible { outline-color: var(--green); }
+html.with-sessions { scroll-padding-top: 135px; }
+@media (max-width: 420px) {
+  .mast .mast-title { display: none; }
+  .student .mast .mast-actions { margin-left: auto; }
+}
+@media print {
+  .session-control { display: none !important; }
+}
+
+</style>
+</head>
+<body class="student">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast">
+<div class="wrap"><div class="brand-lockup"><span class="brand">AITIC</span><span class="divider" aria-hidden="true"></span>
+<span class="partner"><img src="https://www.beroil.es/wp-content/uploads/2018/05/Beroil-es.jpg" alt="Beroil Estaciones de Servicio" referrerpolicy="no-referrer"><span class="logo-fallback">Beroil</span></span></div>
+<span class="mast-label mast-title">Guía del alumnado</span><div class="mast-actions">
+<button data-theme-toggle type="button" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">◐</span><span data-theme-text>Modo noche</span></button>
+</div></div><div class="session-control" hidden>
+<div class="wrap session-tabs" role="tablist" aria-label="Sesiones de la formación">
+<button class="session-tab" type="button" id="tab-sesion-1" role="tab" aria-controls="sesion-1" aria-selected="true">Sesión 1</button>
+<button class="session-tab" type="button" id="tab-sesion-2" role="tab" aria-controls="sesion-2" aria-selected="false" tabindex="-1">Sesión 2</button>
+</div></div>
+</header>
+<main id="contenido" tabindex="-1">
+<div id="sesion-1" role="tabpanel" aria-labelledby="tab-sesion-1">
+<section class="hero" aria-labelledby="titulo-1">
+  <div class="wrap hero-grid">
+    <div><p class="eyebrow">14 de diciembre · Primera sesión</p>
+    <h1 id="titulo-1">Tus primeros pasos con ChatGPT</h1>
+    <p class="lead">Repasa cómo dar contexto, qué información puedes usar y cómo comprobar las respuestas.</p></div>
+    <aside class="hero-card"><h2>Antes de la práctica</h2><ol>
+      <li>Elige una tarea que repitas.</li><li>Prepara un ejemplo pequeño.</li><li>Decide qué vas a comprobar.</li>
+    </ol></aside>
+  </div>
+</section>
+<nav class="anchor-nav" aria-label="Contenido de la sesión 1"><div class="wrap">
+  <a href="#chat">Chat y memoria</a><a href="#uso">Datos</a><a href="#ocdtf">OCDTF</a>
+  <a href="#preparacion">Entrevista profesional</a>
+</div></nav>
+<div class="wrap student-main">
+<section id="chat">
+    <div class="section-head"><h2>El contexto de un chat</h2><p class="lead">Piensa en una puerta de nevera donde vais dejando notas.</p></div>
+    <div class="fridge">
+<h3>La puerta de la nevera · Lo que le has contado en este chat</h3>
+<div class="fridge-notes">
+<span>Estamos preparando una respuesta a un cliente.</span>
+<span>Falta la dirección de entrega.</span>
+<span>Devuelve un borrador corto.</span>
+</div></div><p>Al seguir en este chat, ChatGPT puede utilizar lo que ya habéis hablado. Si la conversación se alarga, vuelve a escribir la regla importante. La memoria y las instrucciones personalizadas dependen de la configuración. Para una tarea concreta, confirma siempre qué datos y reglas quieres que use.</p><p class="resources"><a href="https://help.openai.com/es-es/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener noreferrer">Ayuda sobre memoria ↗</a></p>
+  </section>
+<section id="uso">
+    <div class="section-head"><h2>Qué información puedes usar</h2></div>
+    <div class="cards "><article class="card"><h3>Verde · Practica</h3><p>Ejemplos ficticios, plantillas vacías o información pública autorizada.</p></article><article class="card"><h3>Amarillo · Comprueba</h3><p>Para datos internos, confirma el permiso y la herramienta. Aporta solo lo necesario y anonimiza cuando corresponda.</p></article><article class="card"><h3>Rojo · Deja fuera</h3><p>Credenciales, datos sensibles y documentación confidencial sin autorización.</p></article></div>
+    <p class="note"><strong>Antes de usar la respuesta.</strong> Localiza en la fuente la cifra o fecha que importa. Deja pendiente lo que no puedas comprobar.</p>
+    <details class="details"><summary>¿Qué cambia según el plan?</summary><div class="detail-body">
+    <p>En ChatGPT Business, los datos del espacio de trabajo quedan excluidos del entrenamiento de modelos por defecto. En una cuenta personal, incluida una de pago, revisa los controles de datos. Usad cuentas individuales y seguid las indicaciones de Beroil para subir información interna.</p></div></details>
+    <p class="resources"><a href="https://openai.com/es-ES/business-data/" target="_blank" rel="noopener noreferrer">Privacidad en Business ↗</a><a href="https://help.openai.com/es-es/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener noreferrer">Controles de datos ↗</a><a href="https://help.openai.com/es-es/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener noreferrer">Conservación de chats y archivos ↗</a></p>
+  </section>
+<section id="ocdtf">
+<div class="section-head"><h2>Explica tu encargo con OCDTF</h2><p class="lead">Empieza por lo que quieres conseguir. Pide un resultado que puedas comprobar.</p></div>
+
+<div class="method">
+<article class="card"><span class="method-letter" aria-hidden="true">O</span><h3>Objetivo</h3><p>Qué quieres conseguir.</p></article>
+<article class="card"><span class="method-letter" aria-hidden="true">C</span><h3>Contexto</h3><p>En qué situación estás y quién usará la respuesta.</p></article>
+<article class="card"><span class="method-letter" aria-hidden="true">D</span><h3>Datos</h3><p>Con qué información puede trabajar y qué debe respetar.</p></article>
+<article class="card"><span class="method-letter" aria-hidden="true">T</span><h3>Tono</h3><p>Cómo quieres que suene.</p></article>
+<article class="card"><span class="method-letter" aria-hidden="true">F</span><h3>Formato</h3><p>Qué necesitas recibir al final.</p></article>
+</div><details class="details"><summary>Practica con un correo corto</summary><div class="detail-body"><div class="copy-box">
+<div class="tools"><button class="copy" type="button" data-copy="mini-correo">Copiar ejemplo</button><span class="copy-state" role="status"></span></div>
+<pre id="mini-correo">Objetivo: redacta un borrador para pedir los datos que faltan.
+Contexto: atendemos una solicitud de presupuesto de gasóleo.
+Datos: nos han indicado el municipio y la fecha deseada. Faltan los litros y la dirección de entrega. No hay tarifa confirmada.
+Tono: profesional, cercano y directo.
+Formato: asunto y un correo de hasta cinco líneas. Pide solo los dos datos que faltan y no incluyas ningún precio.</pre></div><p>Comprueba si pide los litros y la dirección y si deja el precio sin indicar. Revísalo antes de enviar cualquier correo.</p></div></details>
+</section>
+<section id="preparacion">
+    <div class="section-head"><p class="eyebrow">Preparación de la práctica</p><h2>Prepara tu tarea para la sesión práctica</h2></div>
+    <ol class="steps">
+      <li><strong>Elige una tarea habitual.</strong> Por ejemplo, contrastar un albarán con su pedido y preparar la lista de diferencias para revisar.</li>
+      <li><strong>Trae un ejemplo pequeño.</strong> Bastan unas filas ficticias o una muestra autorizada y anonimizada.</li>
+      <li><strong>Elige una comprobación.</strong> Piensa qué fecha, importe o regla tendrás que validar antes de usar la salida.</li>
+    </ol>
+    <p class="note">La entrevista te ayuda a preparar una ficha breve de tu puesto. Copia el texto en ChatGPT y responde con tus palabras. Si aún tienes el acceso pendiente, puedes responder las preguntas en tus notas.</p>
+    <div class="copy-box"><h3>Entrevista profesional</h3>
+<div class="tools"><button class="copy" type="button" data-copy="entrevista-alumno">Copiar entrevista</button><span class="copy-state" role="status"></span></div>
+<pre id="entrevista-alumno">Ayúdame a preparar una ficha profesional breve para usar ChatGPT en mi trabajo.
+
+Hazme estas preguntas de una en una y espera mi respuesta antes de pasar a la siguiente:
+
+1. ¿En qué consiste mi puesto y qué resultado suelo entregar?
+2. ¿Qué tareas repito y cuál me gustaría agilizar primero?
+3. ¿Con qué tipos de documentos o tablas suelo trabajar?
+4. ¿Cómo necesito recibir los resultados para poder usarlos?
+5. ¿Qué cifra, dato o decisión necesito comprobar antes de usar una respuesta?
+
+Usa solo lo que yo confirme. Evita pedirme nombres de clientes, credenciales, importes reales o información confidencial. Si mi tarea es muy amplia, ayúdame a escoger una parte pequeña que pueda probar.
+
+Al final, redacta una ficha de seis a ocho líneas. Señala la tarea que propondrías para la sesión práctica y dame un ejemplo ficticio pequeño si todavía no tengo ninguno. Pídeme que revise la ficha antes de guardarla.</pre></div>
+    <p class="note"><strong>Guarda la ficha que hayas revisado.</strong> En la próxima sesión la usarás para explicar tu tarea y llevar al Proyecto solo el contexto que le haga falta.</p>
+    <div class="tools"><button type="button" class="button secondary" data-print>Imprimir la guía</button></div>
+  </section>
+</div>
+</div>
+<div id="sesion-2" role="tabpanel" aria-labelledby="tab-sesion-2">
+<section class="hero" aria-labelledby="titulo-2">
+  <div class="wrap hero-grid">
+    <div><p class="eyebrow">Segunda sesión · Taller de Proyectos</p>
+    <h1 id="titulo-2">Construye tu primer Proyecto de trabajo</h1>
+    <p class="lead">Elige una tarea que repites, escribe sus reglas y comprueba el primer resultado.</p></div>
+    <aside class="hero-card"><h2>Al terminar</h2><ol>
+      <li>Un Proyecto con instrucciones.</li><li>Una prueba que puedas enseñar.</li><li>Una comprobación en la fuente.</li>
+    </ol></aside>
+  </div>
+</section>
+<nav class="anchor-nav" aria-label="Contenido de la sesión 2"><div class="wrap">
+  <a href="#proyectos">Qué guardas</a><a href="#caso">Demostración</a><a href="#tareas">Elige una tarea</a><a href="#entrevista">Entrevista</a><a href="#montaje">Configura el Proyecto</a><a href="#comprobacion">Primera prueba</a>
+</div></nav>
+<div class="wrap student-main">
+<section id="proyectos">
+<div class="section-head"><h2>Qué guardas en un Proyecto</h2><p class="lead">Ponle el nombre de una tarea que quieras repetir, como «Revisar facturas y albaranes».</p></div>
+<div class="cards"><article class="card"><h3>Instrucciones</h3><p>Lo que vale siempre. Reglas, formato de entrega, casos pendientes y revisión humana.</p></article><article class="card"><h3>Archivos de referencia</h3><p>Lo que se reutiliza. Por ejemplo, una plantilla vacía, un protocolo autorizado o un ejemplo ficticio.</p></article><article class="card"><h3>Chat de cada caso</h3><p>Lo que cambia. El correo, los documentos permitidos de ese caso y el encargo de ese día.</p></article></div><p class="resources"><a href="https://help.openai.com/es-es/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Ayuda oficial sobre Proyectos ↗</a></p>
+</section>
+<section id="caso">
+<div class="section-head"><h2>Demostración del correo al Excel de precios</h2><p class="lead">Observa cómo se guarda una regla y cómo se usan fuentes distintas para preparar el resultado. Las cifras del caso son ficticias.</p></div>
+<ol class="journey">
+<li><b>Guarda la regla</b><span>Mismo carburante y fecha comparable.</span></li>
+<li><b>Aporta las fuentes</b><span>Correo, referencias y plantilla.</span></li>
+<li><b>Pide un control</b><span>Decide qué se puede comparar y qué queda pendiente.</span></li>
+<li><b>Genera la copia</b><span>Conserva las columnas y la fórmula.</span></li>
+<li><b>Revisa una cifra</b><span>Contrasta la fuente antes de decidir.</span></li>
+</ol><details class="details"><summary>Resultado del caso ficticio</summary><div class="detail-body"><p>En Rubena, la propuesta de gasóleo A es 1,739 €/l y la referencia comparable es 1,749 €/l. La diferencia es −0,010 €/l. La gasolina 95 queda pendiente porque la ficha es de gasolina 98. En Estépar también queda pendiente porque la ficha es del día anterior.</p><p>La persona responsable decide qué precio se aplica.</p></div></details>
+</section>
+<section id="tareas">
+<div class="section-head"><h2>Elige una tarea pequeña</h2><p class="lead">Si no sabes por dónde empezar, elige algo que te llega con frecuencia y que acaba en un resultado fácil de comprobar.</p></div>
+<div class="table-wrap table-border" role="region" aria-label="Ejemplos de proyectos por tarea" tabindex="0">
+<table><thead><tr><th scope="col">Tarea</th><th scope="col">Primera entrega</th><th scope="col">Qué compruebas tú</th></tr></thead><tbody>
+<tr><th scope="row">Solicitudes de precio</th><td>Borrador o lista de datos pendientes.</td><td>Si la tarifa no está aprobada, queda «Pendiente de validar».</td></tr>
+<tr><th scope="row">Quejas de clientes</th><td>Borrador que recoge la incidencia y pide lo que falta.</td><td>Reúne los hechos y evita prometer plazos sin confirmar.</td></tr>
+<tr><th scope="row">Facturas y albaranes</th><td>Tabla de diferencias en referencias y cantidades.</td><td>Contrasta una línea con ambos documentos.</td></tr>
+</tbody></table></div>
+</section>
+<section id="entrevista">
+<div class="section-head"><h2>Haz la entrevista de Proyecto</h2><p class="lead">La ficha profesional describe tu trabajo. Esta segunda entrevista sirve para diseñar una tarea concreta.</p></div>
+<p>Abre un chat como borrador para diseñar el Proyecto. Pega el texto y sustituye la última línea por la parte útil de tu ficha revisada. Si te falta la ficha, escribe en esa línea tu puesto, una tarea que repitas y qué entregas habitualmente.</p><div class="copy-box">
+<div class="tools"><button class="copy" type="button" data-copy="entrevista-proyecto">Copiar entrevista de Proyecto</button><span class="copy-state" role="status"></span></div>
+<pre id="entrevista-proyecto">Ayúdame a diseñar un Proyecto de ChatGPT para una sola tarea que repito en mi puesto en Beroil.
+
+Al final de este mensaje pego mi ficha profesional revisada o una descripción breve. Usa solo lo que venga al caso y no vuelvas a preguntar lo que ya esté claro. Si aún no he elegido tarea, propón hasta dos opciones pequeñas y ayúdame a escoger una.
+
+Hazme una pregunta cada vez y espera mi respuesta. Haz como máximo cinco preguntas. Averigua únicamente lo que falte:
+- Qué activa la tarea y qué resultado necesito entregar.
+- Qué datos y documentos entran. Qué fuente se considera válida y qué dato debe quedar pendiente si falta.
+- Qué pasos sigo habitualmente y qué regla o excepción debe respetar la IA.
+- En qué formato quiero la salida y qué comprobará una persona antes de usarla.
+
+Evita pedirme nombres de clientes, precios internos, credenciales u otros datos sensibles. Usa ejemplos ficticios para la prueba. Si algo no se sabe, anótalo como pendiente de confirmar.
+
+Al terminar, dame:
+1. Nombre del Proyecto y la tarea que cubre en una frase.
+2. Instrucciones listas para copiar en el Proyecto, de hasta diez líneas. Incluye la regla de excepción y el punto de revisión humana.
+3. Qué material de referencia autorizado conviene añadir al Proyecto y qué datos van solo en el chat de cada caso.
+4. Un primer encargo de prueba listo para copiar, con datos ficticios y el resultado que debería ver. Incluye una comprobación sencilla y una excepción para más adelante.
+
+Antes de cerrar, pídeme que revise las instrucciones. Prepara borradores y comprobaciones. La decisión final y el envío los hace una persona.
+
+MI FICHA O DESCRIPCIÓN BREVE
+[Pega aquí tu ficha revisada o escribe: mi puesto es…, repito…, normalmente entrego…]</pre></div><details class="details"><summary>Si te falta la ficha profesional</summary><div class="detail-body"><div class="copy-box">
+<div class="tools"><button class="copy" type="button" data-copy="descripcion-breve">Copiar plantilla breve</button><span class="copy-state" role="status"></span></div>
+<pre id="descripcion-breve">Trabajo en [área]. Quiero mejorar [tarea que repito]. Normalmente recibo [qué me llega] y entrego [resultado]. La comprobación más importante es [dato o regla].</pre></div></div></details>
+</section>
+<section id="montaje">
+<div class="section-head"><h2>Configura tu Proyecto</h2><p class="lead">Usa el nombre y las reglas que acabas de revisar.</p></div>
+<ol class="steps">
+<li><strong>Crea el Proyecto y ponle el nombre de la tarea.</strong> Busca «Nuevo proyecto» en la barra lateral.</li>
+<li><strong>Añade las instrucciones.</strong> En el menú del Proyecto, abre su configuración. Copia el bloque revisado de la entrevista y guárdalo.</li>
+<li><strong>Añade una referencia si hace falta.</strong> Empieza con una plantilla vacía o con un ejemplo ficticio. Si falta un documento necesario, apúntalo y sigue con una prueba de aula.</li>
+<li><strong>Abre un chat nuevo dentro del Proyecto.</strong> Pega el encargo de prueba que te dio la entrevista. Comprueba el resultado en el documento o texto que usaste.</li>
+</ol><p class="note"><strong>Para practicar.</strong> Usa tu acceso autorizado y un ejemplo ficticio o autorizado y anonimizado. Si el acceso está pendiente, deja listas las instrucciones y el caso de prueba para revisarlos con Diego.</p><p class="resources"><a href="https://help.openai.com/es-419/articles/10471989-openai-account-sharing-policy" target="_blank" rel="noopener noreferrer">Uso de cuentas de ChatGPT ↗</a></p>
+</section>
+<section id="comprobacion">
+<div class="section-head"><h2>Comprueba el primer resultado</h2><p class="lead">Puedes usar el encargo que generó la entrevista o copiar este y completar la muestra.</p></div>
+<div class="copy-box">
+<div class="tools"><button class="copy" type="button" data-copy="prueba-proyecto">Copiar encargo de prueba</button><span class="copy-state" role="status"></span></div>
+<pre id="prueba-proyecto">Aplica las instrucciones de este Proyecto a esta muestra ficticia:
+
+[Pega aquí el caso de prueba o adjunta una muestra autorizada y anonimizada.]
+
+Devuélveme el resultado en el formato acordado. Indica qué dato has usado para la comprobación principal y marca como pendiente lo que no puedas verificar. Deja el resultado listo para revisión humana.</pre></div><ul class="steps">
+<li>El Proyecto tiene nombre y reglas suficientes para repetir una tarea.</li>
+<li>He hecho una prueba y puedo enseñar qué esperaba y qué salió.</li>
+<li>He contrastado un dato con el original y anotado una mejora o un pendiente.</li>
+</ul>
+<p class="note"><strong>Cuando termines.</strong> Deja preparado un segundo caso con un dato ausente o contradictorio. En la siguiente práctica podrás comprobar si el Proyecto detecta la excepción y corregir sus instrucciones.</p><div class="tools"><button type="button" class="button secondary" data-print>Imprimir la guía</button></div>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span>AITIC · Formación en Beroil</span></div></footer>
+<script>
+const themeButton = document.querySelector("[data-theme-toggle]");
+if (themeButton) {
+  const key = "beroil-sesion1-tema";
+  let savedTheme;
+  try { savedTheme = localStorage.getItem(key); } catch { /* Algunos navegadores aíslan los archivos locales. */ }
+  let theme = savedTheme === "light" || savedTheme === "dark"
+    ? savedTheme
+    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+  function applyTheme() {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.querySelector("[data-theme-text]").textContent = dark ? "Modo día" : "Modo noche";
+  }
+
+  themeButton.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    applyTheme();
+    try { localStorage.setItem(key, theme); } catch { /* El tema funciona durante esta sesión. */ }
+  });
+  applyTheme();
+}
+
+for (const logo of document.querySelectorAll(".partner img")) {
+  function useFallback() { logo.classList.add("logo-unavailable"); }
+  logo.addEventListener("error", useFallback);
+  if (logo.complete && !logo.naturalWidth) useFallback();
+}
+
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.addEventListener("click", async () => {
+    const source = document.getElementById(button.dataset.copy);
+    const status = button.closest(".tools").querySelector("[role='status']");
+    if (!source) return;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = source.textContent;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;left:1px;top:1px;opacity:0";
+      document.body.append(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch { /* La selección manual sigue disponible. */ }
+      field.remove();
+      button.focus();
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Texto seleccionado. Pulsa Ctrl+C o ⌘C para copiar.";
+        return;
+      }
+    }
+    status.textContent = "Copiado.";
+  });
+}
+
+for (const button of document.querySelectorAll("[data-print]")) {
+  button.addEventListener("click", () => window.print());
+}
+
+
+const sessionTabs = [...document.querySelectorAll(".session-tab")];
+const sessionPanels = sessionTabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+const sessionControl = document.querySelector(".session-control");
+
+function activateSession(index) {
+  sessionPanels.forEach((panel, panelIndex) => {
+    const active = panelIndex === index;
+    panel.hidden = !active;
+    sessionTabs[panelIndex].setAttribute("aria-selected", String(active));
+    sessionTabs[panelIndex].tabIndex = active ? 0 : -1;
+  });
+}
+
+function syncSession() {
+  const target = document.getElementById(location.hash.slice(1));
+  const index = sessionPanels.findIndex(panel => panel.contains(target));
+  if (index >= 0) activateSession(index);
+  else if (!location.hash) activateSession(0);
+}
+
+function chooseSession(index) {
+  const panel = sessionPanels[index];
+  activateSession(index);
+  if (location.hash !== "#" + panel.id) location.hash = panel.id;
+}
+
+sessionTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => chooseSession(index));
+  tab.addEventListener("keydown", event => {
+    const end = sessionTabs.length - 1;
+    const destination = { ArrowRight: index === end ? 0 : index + 1,
+      ArrowLeft: index === 0 ? end : index - 1, Home: 0, End: end }[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    chooseSession(destination);
+    sessionTabs[destination].focus({preventScroll: true});
+  });
+});
+
+activateSession(0);
+syncSession();
+sessionControl.hidden = false;
+document.documentElement.classList.add("with-sessions");
+window.addEventListener("hashchange", syncSession);
+if (location.hash && document.getElementById(location.hash.slice(1))) {
+  requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}
+
+</script>
+</body>
+</html>
